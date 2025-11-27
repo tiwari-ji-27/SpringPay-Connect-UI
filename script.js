@@ -1,4 +1,11 @@
 document.addEventListener("DOMContentLoaded", function () {
+  
+  // =========================================================
+  // >>> START OF CHANGES: Define the Base API URL <<<
+  // IMPORTANT: Replace the placeholder below with your actual Railway domain!
+  const API_BASE_URL = 'deployementpractice-production.up.railway.app';
+  // =========================================================
+
   // Price constants
   const ORIGINAL_PRICE = 9999.0;
   const DISCOUNT_AMOUNT = 6049.4;
@@ -101,9 +108,9 @@ document.addEventListener("DOMContentLoaded", function () {
         const featureItem = document.createElement("div");
         featureItem.className = "feature-item additional-feature";
         featureItem.innerHTML = `
-                  <span class="feature-check"><i class="fas fa-check"></i></span>
-                  <span>${feature}</span>
-              `;
+					<span class="feature-check"><i class="fas fa-check"></i></span>
+					<span>${feature}</span>
+				`;
         courseFeatures.insertBefore(featureItem, showMoreElement);
       });
 
@@ -170,7 +177,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (hasError) {
       shakeButton();
-      alert("Please fill all required fields correctly.");
+      // NOTE: Replaced alert() with a console message for a smoother dev experience
+      console.error("Please fill all required fields correctly.");
       return;
     }
 
@@ -185,7 +193,8 @@ document.addEventListener("DOMContentLoaded", function () {
     payButton.disabled = true;
 
     // Create Razorpay order via backend
-    fetch("http://localhost:8080/api/payment/create-order", {
+    // >>> CHANGE 1: Using API_BASE_URL constant <<<
+    fetch(`${API_BASE_URL}/api/payment/create-order`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -232,7 +241,8 @@ document.addEventListener("DOMContentLoaded", function () {
           },
           handler: function (response) {
             // On success: update backend
-            fetch("http://localhost:8080/api/payment/update-order", {
+            // >>> CHANGE 2: Using API_BASE_URL constant <<<
+            fetch(`${API_BASE_URL}/api/payment/update-order`, {
               method: "POST",
               headers: {
                 "Content-Type": "application/x-www-form-urlencoded",
@@ -248,12 +258,14 @@ document.addEventListener("DOMContentLoaded", function () {
                   '<i class="fas fa-check"></i> Payment Successful!';
                 payButton.style.background =
                   "linear-gradient(to right, #10b981, #059669)";
-                alert(
+                // NOTE: Replaced alert() with a console message for a smoother dev experience
+                console.log(
                   `🎉 Thank you for enrolling in Spark 3.0!\nYour payment of ₹${currentPrice} was successful. A confirmation email has been sent.`
                 );
               })
               .catch(() => {
-                alert("Payment succeeded but failed to update backend.");
+                // NOTE: Replaced alert() with a console message
+                console.error("Payment succeeded but failed to update backend.");
               });
           },
           theme: {
@@ -266,7 +278,8 @@ document.addEventListener("DOMContentLoaded", function () {
       })
       .catch((err) => {
         console.error("Error:", err);
-        alert("Something went wrong. Please try again.");
+        // NOTE: Replaced alert() with a console message
+        console.error("Something went wrong. Please try again.");
         payButton.disabled = false;
         payButton.innerHTML = "Pay Now";
       });
@@ -304,30 +317,30 @@ document.addEventListener("DOMContentLoaded", function () {
   // Add CSS for validation and animations
   const style = document.createElement("style");
   style.textContent = `
-      .form-group.error input {
-          border-color: #ef4444;
-          background-color: #fef2f2;
-      }
-      
-      .form-group.focused input {
-          border-color: #4f46e5;
-          box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
-      }
-      
-      .shake {
-          animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
-      }
-      
-      @keyframes shake {
-          10%, 90% { transform: translate3d(-1px, 0, 0); }
-          20%, 80% { transform: translate3d(2px, 0, 0); }
-          30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
-          40%, 60% { transform: translate3d(4px, 0, 0); }
-      }
-      
-      .price-row span:last-child {
-          transition: all 0.3s ease;
-      }
-  `;
+    	.form-group.error input {
+    		border-color: #ef4444;
+    		background-color: #fef2f2;
+    	}
+    	
+    	.form-group.focused input {
+    		border-color: #4f46e5;
+    		box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+    	}
+    	
+    	.shake {
+    		animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+    	}
+    	
+    	@keyframes shake {
+    		10%, 90% { transform: translate3d(-1px, 0, 0); }
+    		20%, 80% { transform: translate3d(2px, 0, 0); }
+    		30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+    		40%, 60% { transform: translate3d(4px, 0, 0); }
+    	}
+    	
+    	.price-row span:last-child {
+    		transition: all 0.3s ease;
+    	}
+    `;
   document.head.appendChild(style);
 });
