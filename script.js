@@ -3,7 +3,7 @@ document.addEventListener("DOMContentLoaded", function () {
   // =========================================================
   // >>> START OF CHANGES: Define the Base API URL <<<
   // IMPORTANT: Replace the placeholder below with your actual Railway domain!
-  const API_BASE_URL = 'deployementpractice-production.up.railway.app';
+ const API_BASE_URL = 'https://deployementpractice-production.up.railway.app'; 
   // =========================================================
 
   // Price constants
